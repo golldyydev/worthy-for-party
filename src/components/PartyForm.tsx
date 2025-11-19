@@ -311,7 +311,7 @@ export function PartyForm({ onSubmit, isSubmitting = false }: PartyFormProps) {
             </option>
             <option value="0">0/10 – Rich</option>
             <option value="5">5/10 – Surviving</option>
-            <option value="10">10/10 – UPI declined twice today</option>
+            <option value="10">10/10 – Credit card declined twice today</option>
           </select>
         </div>
 
