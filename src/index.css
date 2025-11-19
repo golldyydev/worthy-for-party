@@ -1,0 +1,263 @@
+:root {
+  color-scheme: light;
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background-color: #fdf7ff;
+  color: #1f1a2e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, #f9deff, transparent 35%),
+    radial-gradient(circle at 80% 10%, #d9f4ff, transparent 30%),
+    radial-gradient(circle at 60% 80%, #ffe9d6, transparent 40%),
+    linear-gradient(120deg, #fdf7ff, #f6f7fb);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-shell {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 32px;
+}
+
+.card {
+  width: min(960px, 100%);
+  background: #ffffffc9;
+  backdrop-filter: blur(8px);
+  border: 1px solid #ebe5f8;
+  box-shadow: 0 18px 38px rgba(31, 26, 46, 0.08);
+  border-radius: 20px;
+  padding: 28px;
+  display: grid;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: #fbe4ff;
+  color: #9e3bb3;
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.title {
+  font-size: 28px;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 0;
+  color: #5a4f7c;
+  font-weight: 500;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: 600;
+  color: #2a2340;
+}
+
+.hint {
+  font-size: 13px;
+  color: #6a5a8b;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #e6e0f2;
+  padding: 12px 14px;
+  font-size: 15px;
+  background: #fff;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.checkbox-pill {
+  border: 1px dashed #c7b6ec;
+  border-radius: 16px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #4a3c6e;
+  cursor: pointer;
+  background: #fff;
+  transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+}
+
+.checkbox-pill.checked {
+  border-color: #c26fff;
+  background: rgba(194, 111, 255, 0.1);
+  color: #8b2cba;
+}
+
+.checkbox-pill input {
+  accent-color: #c26fff;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #c899ff;
+  box-shadow: 0 0 0 4px rgba(200, 153, 255, 0.15);
+}
+
+.range {
+  accent-color: #c26fff;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+
+.button {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #c26fff, #ff8fb1);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 30px rgba(194, 111, 255, 0.25);
+  transition: transform 120ms ease, box-shadow 120ms ease, filter 120ms ease;
+}
+
+.button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 36px rgba(194, 111, 255, 0.3);
+}
+
+.button.secondary {
+  background: #f3ecff;
+  color: #6a3ea3;
+  box-shadow: none;
+  border: 1px solid #e0d4ff;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #f8f4ff;
+  color: #5a4f7c;
+  font-weight: 600;
+}
+
+.verdict {
+  display: grid;
+  gap: 16px;
+  text-align: center;
+  padding: 16px;
+}
+
+.verdict h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.verdict p {
+  margin: 0;
+  color: #5a4f7c;
+}
+
+.progress {
+  width: 100%;
+  height: 8px;
+  background: #f2eaff;
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #c26fff, #ff8fb1, #a1d8ff);
+  animation: shine 1.2s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0% {
+    transform: translateX(-60%) scaleX(0.6);
+  }
+  50% {
+    transform: translateX(0) scaleX(1);
+  }
+  100% {
+    transform: translateX(60%) scaleX(0.6);
+  }
+}
+
+@media (max-width: 640px) {
+  .card {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+}
